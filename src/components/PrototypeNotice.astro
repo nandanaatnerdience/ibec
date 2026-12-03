@@ -1,0 +1,59 @@
+---
+interface Props {
+  eyebrow?: string;
+}
+
+const { eyebrow = 'Prototype Preview' } = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-canvas py-20 lg:py-32">
+  <div class="container-shell">
+    <div class="mx-auto max-w-2xl rounded-3xl border border-border bg-surface p-8 shadow-xl shadow-obsidian/5 sm:p-12 lg:p-14">
+      <p class="inline-flex items-center gap-2 rounded-full border border-border bg-canvas px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
+        <span class="h-1.5 w-1.5 rounded-full bg-gold-deep" aria-hidden="true"></span>
+        {eyebrow}
+      </p>
+
+      <h1 class="font-hero-serif mt-6 text-3xl font-bold leading-[1.15] tracking-[-0.02em] text-ink sm:text-5xl">
+        This page is not available.
+      </h1>
+
+      <p class="mt-5 text-base leading-[1.7] text-ink-muted sm:text-lg">
+        This is a prototype website developed by{' '}
+        <a
+          href="https://nerdience.com"
+          target="_blank"
+          rel="noreferrer"
+          class="font-semibold text-ink underline decoration-gold-bright decoration-2 underline-offset-4 transition-colors hover:text-crimson"
+        >
+          Nerdience
+        </a>
+        . Currently, this preview includes the <strong>Home</strong>, <strong>Team</strong>, and{' '}
+        <strong>Contact Us</strong> pages.
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-3 border-t border-border pt-7">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 rounded-full bg-obsidian px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-obsidian-soft"
+        >
+          <span>Back to Home</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a
+          href="/team"
+          class="inline-flex items-center rounded-full border border-border bg-canvas px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-border-strong hover:bg-surface-warm"
+        >
+          Team
+        </a>
+        <a
+          href="/contact"
+          class="inline-flex items-center rounded-full border border-border bg-canvas px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-border-strong hover:bg-surface-warm"
+        >
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+

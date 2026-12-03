@@ -1,0 +1,54 @@
+---
+interface Props {
+  slug: string;
+  compact?: boolean;
+  uid?: string;
+}
+
+const { slug, compact = false } = Astro.props;
+
+const mediaMap: Record<string, { file: string; label: string }> = {
+  consulting: {
+    file: 'spot-03-inverted',
+    label: 'Strategy to execution — guiding teams around obstacles',
+  },
+  'go-to-market': {
+    file: 'gtm-door-carousel',
+    label: 'Opening the right doors to route-to-market',
+  },
+  'cross-border-trade': {
+    file: 'cross-border-bridge',
+    label: 'Building bridges across global markets',
+  },
+  'venture-build': {
+    file: 'apple-lifecycle',
+    label: 'Taking a venture from seed to first real revenue',
+  },
+  'mergers-and-acquisitions': {
+    file: 'hands-stack-dark',
+    label: 'Two teams operating as one',
+  },
+};
+
+const media = mediaMap[slug] ?? mediaMap.consulting;
+---
+
+<div
+  class:list={[
+    'relative overflow-hidden rounded-2xl bg-black flex items-center justify-center',
+    compact ? 'h-48 sm:h-52 p-4' : 'h-60 sm:h-72 p-6',
+  ]}
+>
+  <video
+    autoplay
+    loop
+    muted
+    playsinline
+    preload="auto"
+    aria-label={media.label}
+    class="h-full w-full object-contain"
+  >
+    <source src={`/media/${media.file}.mp4`} type="video/mp4" />
+    <source src={`/media/${media.file}.webm`} type="video/webm" />
+  </video>
+</div>

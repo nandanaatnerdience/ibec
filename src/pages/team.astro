@@ -1,0 +1,596 @@
+---
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/instrument-sans/700.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClientLogoBand from '../components/ClientLogoBand.astro';
+import ChatBanner from '../components/ChatBanner.astro';
+import {
+  coFounders,
+  clientPartners,
+  backedBy,
+  teamQuote,
+  collectiveCallout,
+} from '../data/team';
+
+const thesisLines = [
+  'The next wave of value creation in India will not only be digital.',
+  'It will be physical, operational, and consumption-led.',
+];
+
+const tokenizedThesisLines = thesisLines.map((line) => line.split(' '));
+---
+
+<BaseLayout title="Team | IBEC India">
+  <!-- Team Hero -->
+  <section data-team-hero class="relative overflow-hidden border-b border-border bg-canvas pt-12 pb-12 lg:pt-16 lg:pb-16">
+    <div data-team-hero-grid class="pointer-events-none absolute inset-0 bg-arch-grid-light opacity-70"></div>
+    <div class="container-shell relative z-10">
+      <div class="max-w-4xl">
+        <h1 data-team-hero-title class="font-hero-serif text-4xl font-bold leading-[1.08] tracking-[-0.02em] text-ink sm:text-5xl lg:text-[4.25rem]">
+          Our Team
+        </h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- Co-Founders -->
+  <section id="co-founders" class="scroll-mt-24 py-12 lg:py-16 bg-surface border-b border-border">
+    <div class="container-shell">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <h2
+          data-team-heading
+          style="font-family: 'Instrument Sans', sans-serif;"
+          class="text-2xl font-bold tracking-[-0.03em] text-ink sm:text-3xl lg:text-4xl"
+        >
+          Co-Founders
+        </h2>
+      </div>
+
+      <div class="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {coFounders.map((person) => (
+          <article data-founder-card class="group grid grid-cols-1 overflow-hidden rounded-2xl border border-border bg-canvas transition-all duration-300 hover:border-border-strong hover:shadow-xl hover:shadow-obsidian/6 sm:grid-cols-12">
+            <div class="relative aspect-[4/4.2] sm:aspect-auto sm:col-span-6 sm:min-h-[300px] lg:min-h-[320px] overflow-hidden bg-surface-warm">
+              <img
+                data-founder-photo
+                src={person.photo}
+                alt={person.name}
+                loading="eager"
+                decoding="async"
+                style={person.objectPosition ? `object-position: ${person.objectPosition};` : undefined}
+                class="h-full w-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
+              />
+            </div>
+
+            <div class="flex flex-col justify-between p-5 sm:col-span-6 sm:p-6">
+              <div>
+                <h3 class="font-hero-serif border-b border-border-strong pb-1.5 text-[1.65rem] font-bold tracking-[-0.015em] text-ink transition-colors duration-300 group-hover:border-obsidian/45">
+                  {person.name}
+                </h3>
+                <p class="font-mono mt-2.5 border-b border-border-strong/75 pb-2 text-xs font-medium uppercase leading-relaxed tracking-[0.08em] text-ink/75 transition-colors duration-300 group-hover:border-obsidian/35">
+                  {person.role}{person.organisation ? `, ${person.organisation}` : ''}
+                </p>
+                <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+                  {person.bio}
+                </p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Client Partners -->
+  <section id="client-partners" class="scroll-mt-24 py-16 lg:py-24 bg-canvas">
+    <div class="container-shell">
+      <h2 data-team-heading class="font-editorial text-2xl text-ink sm:text-3xl lg:text-[2.15rem]">
+        Client Partners
+      </h2>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {clientPartners.map((person) => (
+          <article data-partner-card class="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-border-strong hover:shadow-xl hover:shadow-obsidian/6">
+            <div class="relative aspect-square overflow-hidden bg-surface-warm">
+              <img
+                data-partner-photo
+                src={person.photo}
+                alt={person.name}
+                loading="eager"
+                decoding="async"
+                style={person.objectPosition ? `object-position: ${person.objectPosition};` : undefined}
+                class="h-full w-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="font-hero-serif border-b border-border-strong pb-1.5 text-[1.5rem] font-bold tracking-[-0.015em] text-ink transition-colors duration-300 group-hover:border-obsidian/45">
+                {person.name}
+              </h3>
+              <p class="font-mono mt-2.5 border-b border-border-strong/75 pb-2 text-xs font-medium uppercase leading-relaxed tracking-[0.08em] text-ink/75 transition-colors duration-300 group-hover:border-obsidian/35">
+                {person.role}
+              </p>
+              <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+                {person.bio}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Backed By -->
+  <section id="backed-by" class="scroll-mt-24 py-16 lg:py-24 bg-surface border-t border-b border-border">
+    <div class="container-shell">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <h2 data-team-heading class="font-editorial text-3xl text-ink sm:text-4xl lg:text-5xl">
+          Backed By
+        </h2>
+
+        <!-- Search filter for backers -->
+        <div data-backed-search class="w-full md:w-72">
+          <label for="backed-by-search" class="sr-only">Filter Backed By</label>
+          <div class="relative">
+            <input
+              id="backed-by-search"
+              type="search"
+              placeholder="Search name, role or firm..."
+              class="w-full rounded-full border border-border-strong bg-canvas py-2.5 pl-4 pr-10 text-sm text-ink placeholder:text-ink-subtle focus:border-obsidian focus:outline-none"
+            />
+            <svg
+              class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle"
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M14.5 14.5L18 18M16 9.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div id="backed-by-grid" class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {backedBy.map((person) => (
+          <article
+            data-backer-card
+            data-search={`${person.name} ${person.role} ${person.organisation ?? ''} ${person.bio}`.toLowerCase()}
+            class="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-canvas transition-all duration-300 hover:-translate-y-1 hover:border-border-strong hover:shadow-xl hover:shadow-obsidian/6"
+          >
+            <div class="flex flex-col gap-5 p-6 pb-5 sm:flex-row sm:items-center">
+              <div class="relative h-32 w-32 shrink-0 overflow-hidden rounded-2xl border border-border bg-surface-warm sm:h-36 sm:w-36 lg:h-40 lg:w-40">
+                <img
+                  src={person.photo}
+                  alt={person.name}
+                  loading="lazy"
+                  decoding="async"
+                  style={person.objectPosition ? `object-position: ${person.objectPosition};` : undefined}
+                  class="h-full w-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
+                />
+              </div>
+
+              <div class="min-w-0 flex-1">
+                <h3 class="font-hero-serif border-b border-border-strong pb-1.5 text-[1.55rem] font-bold leading-tight tracking-[-0.015em] text-ink transition-colors duration-300 group-hover:border-obsidian/45 sm:text-[1.7rem]">
+                  {person.name}
+                </h3>
+                <p class="font-mono mt-2.5 border-b border-border-strong/75 pb-2 text-xs font-medium uppercase leading-relaxed tracking-[0.08em] text-ink/75 transition-colors duration-300 group-hover:border-obsidian/35">
+                  {person.role}{person.organisation ? `, ${person.organisation}` : ''}
+                </p>
+              </div>
+            </div>
+
+            <div class="flex-1 border-t border-border/75 bg-surface/60 px-6 py-5">
+              <p class="text-sm leading-relaxed text-ink-muted">
+                {person.bio}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p id="backed-by-empty" class="mt-8 hidden text-center text-sm text-ink-muted">
+        No matching advisors found. Clear the search field to view everyone.
+      </p>
+    </div>
+  </section>
+
+  <!-- The Collective Callout -->
+  <section id="the-collective" class="scroll-mt-24 border-b border-border bg-canvas py-14 lg:py-16">
+    <div class="container-shell">
+      <div data-collective-card class="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+        <div class="max-w-2xl">
+          <h2 data-team-heading class="font-editorial text-2xl text-ink sm:text-3xl">
+            {collectiveCallout.title}
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-muted sm:text-base">
+            {collectiveCallout.description}
+          </p>
+        </div>
+
+        <a
+          href="/prototype"
+          class="group relative inline-flex shrink-0 items-center gap-2 pb-1.5 text-sm font-semibold text-ink transition-colors hover:text-obsidian"
+        >
+          <span>Meet the collective</span>
+          <span class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] bg-border-strong"
+          ></span>
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-x-0 bottom-0 h-[4px] origin-left scale-x-0 bg-gold transition-transform duration-300 ease-out group-hover:scale-x-100"
+          ></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Thesis Quote Band -->
+  <section data-thesis-section class="relative overflow-hidden bg-gold-bright py-20 text-obsidian lg:py-28">
+    <div class="pointer-events-none absolute inset-0 bg-arch-grid-light opacity-35" aria-hidden="true"></div>
+    <div class="container-shell relative z-10">
+      <div class="mx-auto max-w-[68rem]">
+        <div class="flex items-stretch gap-6 sm:gap-10">
+          <!-- Architectural Outlined Quote Mark -->
+          <div data-thesis-mark class="hidden shrink-0 pt-1.5 sm:block" aria-hidden="true">
+            <svg width="52" height="40" viewBox="0 0 46 36" fill="none">
+              <path
+                d="M15.5 3C10.8 3 6.2 10.5 3.6 22.8C2.4 28.4 4.8 33 10.2 33C14.8 33 18.2 29.1 19 24.4C19.8 19.7 20.5 11.2 19.8 6.4C19.4 4.1 17.8 3 15.5 3Z"
+                stroke="#141619"
+                stroke-width="1.2"
+              />
+              <path
+                d="M38.5 3C33.8 3 29.2 10.5 26.6 22.8C25.4 28.4 27.8 33 33.2 33C37.8 33 41.2 29.1 42 24.4C42.8 19.7 43.5 11.2 42.8 6.4C42.4 4.1 40.8 3 38.5 3Z"
+                stroke="#141619"
+                stroke-width="1.2"
+              />
+            </svg>
+          </div>
+
+          <!-- Left-Aligned Editorial Typewriter Quote + Signature -->
+          <blockquote class="relative pl-6 sm:pl-10">
+            <span
+              data-thesis-rule
+              class="pointer-events-none absolute inset-y-0 left-0 w-px origin-top bg-obsidian/30"
+              aria-hidden="true"
+            ></span>
+            {tokenizedThesisLines.map((words, lineIndex) => (
+              <p
+                data-tw-line={lineIndex}
+                aria-label={thesisLines[lineIndex]}
+                class:list={[
+                  'relative font-editorial text-[1.85rem] font-medium leading-[1.22] tracking-[-0.025em] text-obsidian sm:text-4xl lg:text-[2.75rem] xl:text-[3rem]',
+                  lineIndex > 0 ? 'mt-6 sm:mt-8' : '',
+                ]}
+              >
+                <span aria-hidden="true">
+                  {words.map((word, wordIndex) => (
+                    <>
+                      <span class="inline-block whitespace-nowrap">
+                        {[...word].map((ch) => (
+                          <span data-tw-char data-line={lineIndex} class="inline-block will-change-transform">{ch}</span>
+                        ))}
+                      </span>
+                      {wordIndex < words.length - 1 ? ' ' : ''}
+                    </>
+                  ))}
+                </span>
+              </p>
+            ))}
+            <footer data-thesis-footer class="mt-8 font-editorial text-sm font-bold uppercase tracking-[0.22em] text-obsidian">
+              IBEC INDIA
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Let's Chat -->
+  <div data-team-section>
+    <ChatBanner />
+  </div>
+
+  <!-- Client Logos -->
+  <div data-team-section>
+    <ClientLogoBand eyebrow="Organisations our team has worked with" />
+  </div>
+
+  <script>
+    import { gsap } from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const searchInput = document.getElementById('backed-by-search') as HTMLInputElement | null;
+    const backerCards = document.querySelectorAll<HTMLElement>('[data-backer-card]');
+    const emptyMsg = document.getElementById('backed-by-empty');
+
+    const mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      // Hero title entrance + subtle dot grid scroll parallax
+      gsap.from('[data-team-hero-title]', {
+        y: 18,
+        opacity: 0,
+        duration: 0.4,
+        ease: 'power4.out',
+        clearProps: 'transform,opacity',
+      });
+
+      gsap.to('[data-team-hero-grid]', {
+        y: 44,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '[data-team-hero]',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+
+      // Section headings
+      gsap.utils.toArray<HTMLElement>('[data-team-heading]').forEach((heading) => {
+        gsap.from(heading, {
+          y: 16,
+          opacity: 0,
+          duration: 0.35,
+          ease: 'power4.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: heading,
+            start: 'top 94%',
+            once: true,
+          },
+        });
+      });
+
+      // Co-Founders cards + portrait scale settle
+      gsap.from('[data-founder-card]', {
+        y: 24,
+        opacity: 0,
+        stagger: 0.07,
+        duration: 0.42,
+        ease: 'power4.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '#co-founders',
+          start: 'top 92%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-founder-photo]', {
+        scale: 1.06,
+        duration: 0.5,
+        stagger: 0.07,
+        ease: 'power3.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: '#co-founders',
+          start: 'top 92%',
+          once: true,
+        },
+      });
+
+      // Client Partners cascade + portrait settle
+      gsap.from('[data-partner-card]', {
+        y: 24,
+        opacity: 0,
+        stagger: 0.05,
+        duration: 0.4,
+        ease: 'power4.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '#client-partners',
+          start: 'top 92%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-partner-photo]', {
+        scale: 1.06,
+        stagger: 0.05,
+        duration: 0.48,
+        ease: 'power3.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: '#client-partners',
+          start: 'top 92%',
+          once: true,
+        },
+      });
+
+      // Backed By search input & batched card grid reveal
+      gsap.from('[data-backed-search]', {
+        y: 12,
+        opacity: 0,
+        duration: 0.35,
+        ease: 'power4.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '#backed-by',
+          start: 'top 93%',
+          once: true,
+        },
+      });
+
+      if (backerCards.length) {
+        gsap.set(backerCards, { y: 18, opacity: 0 });
+        ScrollTrigger.batch(backerCards, {
+          start: 'top 94%',
+          once: true,
+          onEnter: (batch) => {
+            gsap.to(batch, {
+              y: 0,
+              opacity: 1,
+              stagger: 0.04,
+              duration: 0.36,
+              ease: 'power4.out',
+              clearProps: 'transform,opacity',
+            });
+          },
+        });
+      }
+
+      // The Collective Callout elevation
+      gsap.from('[data-collective-card]', {
+        y: 22,
+        scale: 0.99,
+        opacity: 0,
+        duration: 0.42,
+        ease: 'power4.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '#the-collective',
+          start: 'top 92%',
+          once: true,
+        },
+      });
+
+      // Thesis Quote Band smooth continuous ink-glide writing + subtle scrubbed mark drift
+      const line0Chars = Array.from(document.querySelectorAll<HTMLElement>('[data-tw-char][data-line="0"]'));
+      const line1Chars = Array.from(document.querySelectorAll<HTMLElement>('[data-tw-char][data-line="1"]'));
+      const allTwChars = [...line0Chars, ...line1Chars];
+
+      gsap.set(allTwChars, { opacity: 0 });
+      gsap.set('[data-thesis-footer]', { y: 10, opacity: 0 });
+
+      const smoothstep = (t: number) => {
+        const x = Math.max(0, Math.min(1, t));
+        return x * x * (3 - 2 * x);
+      };
+
+      const buildLineWriteTween = (chars: HTMLElement[]) => {
+        const proxy = { progress: 0 };
+
+        return gsap.to(proxy, {
+          progress: chars.length + 2.5,
+          duration: Math.max(0.95, chars.length * 0.019),
+          ease: 'power1.inOut',
+          onUpdate: () => {
+            const p = proxy.progress;
+            const trail = 2.8;
+
+            for (let i = 0; i < chars.length; i += 1) {
+              const alpha = smoothstep((p - i) / trail);
+              chars[i].style.opacity = alpha.toFixed(3);
+              chars[i].style.transform = alpha >= 0.999 ? '' : `translate3d(0, ${((1 - alpha) * 5).toFixed(2)}px, 0)`;
+            }
+          },
+          onComplete: () => {
+            chars.forEach((c) => {
+              c.style.opacity = '1';
+              c.style.transform = '';
+            });
+          },
+        });
+      };
+
+      const thesisTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '[data-thesis-section]',
+          start: 'top 82%',
+          once: true,
+        },
+      });
+
+      thesisTl
+        .from('[data-thesis-rule]', {
+          scaleY: 0,
+          duration: 0.36,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        })
+        .from(
+          '[data-thesis-mark]',
+          {
+            x: -12,
+            opacity: 0,
+            duration: 0.34,
+            ease: 'power3.out',
+            clearProps: 'x,opacity',
+          },
+          '<'
+        )
+        .add(buildLineWriteTween(line0Chars), '-=0.14')
+        .add(buildLineWriteTween(line1Chars), '+=0.08')
+        .to(
+          '[data-thesis-footer]',
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.38,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          },
+          '-=0.1'
+        );
+
+      gsap.fromTo(
+        '[data-thesis-mark]',
+        { y: -10 },
+        {
+          y: 10,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '[data-thesis-section]',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
+        }
+      );
+
+      // Final CTA & Logos entrance
+      gsap.utils.toArray<HTMLElement>('[data-team-section]').forEach((section) => {
+        gsap.from(section, {
+          y: 18,
+          opacity: 0,
+          duration: 0.38,
+          ease: 'power4.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 93%',
+            once: true,
+          },
+        });
+      });
+
+      return () => {
+        allTwChars.forEach((c) => {
+          c.style.opacity = '';
+          c.style.transform = '';
+        });
+      };
+    });
+
+    if (searchInput && backerCards.length) {
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        let visible = 0;
+        backerCards.forEach((card) => {
+          const hay = card.dataset.search ?? '';
+          const match = !q || hay.includes(q);
+          card.classList.toggle('hidden', !match);
+          if (match) {
+            visible += 1;
+            gsap.killTweensOf(card);
+            gsap.set(card, { clearProps: 'transform,opacity' });
+          }
+        });
+        if (emptyMsg) {
+          emptyMsg.classList.toggle('hidden', visible > 0);
+        }
+        ScrollTrigger.refresh();
+      });
+    }
+  </script>
+</BaseLayout>
+

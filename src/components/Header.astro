@@ -1,0 +1,290 @@
+---
+import { siteConfig } from '../data/site';
+import { practices } from '../data/whatWeDo';
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isWhatWeDo = false;
+const isContact = pathname === '/contact';
+const secondaryLinks = siteConfig.navLinks.filter((l) => l.label !== 'What We Do');
+---
+
+<header class="sticky top-0 z-50 border-b border-border/80 bg-canvas/90 backdrop-blur-md transition-colors">
+  <div class="container-shell flex h-[80px] items-center justify-between gap-4">
+    <!-- Brand -->
+    <a
+      href="/"
+      class="flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obsidian"
+      aria-label="IBEC India"
+    >
+      <img
+        src="/brand/ibec-main.png"
+        alt="IBEC INDIA"
+        width="776"
+        height="139"
+        class="h-8 w-auto sm:h-9"
+      />
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="Primary navigation">
+      <!-- What We Do Hover Trigger + Direct Link -->
+      <a
+        href="/prototype"
+        id="what-we-do-trigger"
+        aria-expanded="false"
+        aria-controls="what-we-do-subnav"
+        class:list={[
+          'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-medium transition-colors xl:px-3.5 xl:py-2 xl:text-sm',
+          isWhatWeDo
+            ? 'bg-obsidian text-white'
+            : 'text-ink hover:bg-surface-warm',
+        ]}
+      >
+        <span>What We Do</span>
+        <svg
+          id="what-we-do-chevron"
+          class="h-3.5 w-3.5 opacity-70 transition-transform duration-300"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 6l4 4 4-4"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+
+      {secondaryLinks.map((link) => {
+        const active = link.href !== '/prototype' && pathname === link.href;
+        return (
+          <a
+            href={link.href}
+            class:list={[
+              'whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-medium transition-colors xl:px-3.5 xl:py-2 xl:text-sm',
+              active ? 'bg-obsidian text-white' : 'text-ink hover:bg-surface-warm',
+            ]}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Right Action (Icon Only) -->
+    <div class="hidden lg:flex shrink-0 items-center">
+      <a
+        href="/contact"
+        aria-label="Contact Us"
+        title="Contact Us"
+        class:list={[
+          'group relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-obsidian bg-obsidian text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-bright hover:bg-gold-bright hover:text-obsidian hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obsidian',
+          isContact ? 'ring-2 ring-obsidian/30 ring-offset-2 ring-offset-canvas' : '',
+        ]}
+      >
+        <svg
+          class="h-[18px] w-[18px] transition-transform duration-200 group-hover:scale-105"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8A2.5 2.5 0 0 1 17.5 17H9l-4.2 3.3A.5.5 0 0 1 4 19.9V6.5Z"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M8.5 9.5h7M8.5 12.8h4.5"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      type="button"
+      id="mobile-menu-toggle"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+      class="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-ink transition-colors hover:bg-surface-warm"
+    >
+      <svg id="menu-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+      <svg id="menu-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Desktop What We Do Horizontal Sub-Navbar (animated hover reveal) -->
+  <div
+    id="what-we-do-subnav"
+    class="pointer-events-none invisible absolute left-0 right-0 top-full -translate-y-2 opacity-0 border-t border-border bg-surface/95 backdrop-blur-md shadow-md transition-all duration-300 ease-out"
+  >
+    <div class="container-shell flex flex-wrap items-center justify-center gap-2 py-3 xl:gap-3">
+      {practices.map((practice, idx) => {
+        const active = false;
+        return (
+          <a
+            href="/prototype"
+            style={`transition-delay: ${idx * 35}ms;`}
+            class:list={[
+              'subnav-item translate-y-1 opacity-0 whitespace-nowrap rounded-full px-4 py-1.5 text-[13px] font-medium transition-all duration-300 ease-out xl:text-sm',
+              active
+                ? 'bg-obsidian text-white'
+                : 'text-ink-muted hover:bg-surface-warm hover:text-ink',
+            ]}
+          >
+            {practice.title}
+          </a>
+        );
+      })}
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="hidden lg:hidden border-t border-border bg-surface px-5 py-6 shadow-xl"
+  >
+    <div class="space-y-5">
+      <div>
+        <a
+          href="/prototype"
+          class:list={[
+            'block text-base font-semibold',
+            isWhatWeDo ? 'text-obsidian' : 'text-ink',
+          ]}
+        >
+          What We Do
+        </a>
+        <div class="mt-2.5 grid grid-cols-1 gap-1 border-l-2 border-border pl-4">
+          {practices.map((practice) => (
+            <a
+              href="/prototype"
+              class="py-1 text-sm text-ink-muted hover:text-ink"
+            >
+              {practice.title}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="border-t border-border pt-4 grid grid-cols-2 gap-x-4 gap-y-3">
+        {secondaryLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'text-base font-semibold transition-colors',
+              link.href !== '/prototype' && pathname === link.href ? 'text-obsidian underline underline-offset-4' : 'text-ink hover:text-obsidian',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+
+      <div class="border-t border-border pt-4">
+        <a
+          href="/contact"
+          class="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-obsidian px-5 py-3 text-sm font-semibold text-white"
+        >
+          <span>Contact Us</span>
+          <span class="flex h-6 w-6 items-center justify-center rounded-full bg-crimson text-white">
+            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  const wwdTrigger = document.getElementById('what-we-do-trigger');
+  const wwdSubnav = document.getElementById('what-we-do-subnav');
+  const wwdChevron = document.getElementById('what-we-do-chevron');
+  const subnavItems = document.querySelectorAll<HTMLElement>('.subnav-item');
+
+  if (wwdTrigger && wwdSubnav && wwdChevron) {
+    let closeTimer: number | undefined;
+
+    const openSubnav = () => {
+      window.clearTimeout(closeTimer);
+      wwdTrigger.setAttribute('aria-expanded', 'true');
+      wwdSubnav.classList.remove('pointer-events-none', 'invisible', '-translate-y-2', 'opacity-0');
+      wwdSubnav.classList.add('pointer-events-auto', 'visible', 'translate-y-0', 'opacity-100');
+      wwdChevron.classList.add('rotate-180');
+      subnavItems.forEach((item) => {
+        item.classList.remove('translate-y-1', 'opacity-0');
+        item.classList.add('translate-y-0', 'opacity-100');
+      });
+    };
+
+    const closeSubnav = () => {
+      closeTimer = window.setTimeout(() => {
+        wwdTrigger.setAttribute('aria-expanded', 'false');
+        wwdSubnav.classList.add('pointer-events-none', 'invisible', '-translate-y-2', 'opacity-0');
+        wwdSubnav.classList.remove('pointer-events-auto', 'visible', 'translate-y-0', 'opacity-100');
+        wwdChevron.classList.remove('rotate-180');
+        subnavItems.forEach((item) => {
+          item.classList.add('translate-y-1', 'opacity-0');
+          item.classList.remove('translate-y-0', 'opacity-100');
+        });
+      }, 120);
+    };
+
+    wwdTrigger.addEventListener('mouseenter', openSubnav);
+    wwdTrigger.addEventListener('focus', openSubnav);
+    wwdTrigger.addEventListener('mouseleave', closeSubnav);
+    wwdSubnav.addEventListener('mouseenter', openSubnav);
+    wwdSubnav.addEventListener('mouseleave', closeSubnav);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        window.clearTimeout(closeTimer);
+        wwdTrigger.setAttribute('aria-expanded', 'false');
+        wwdSubnav.classList.add('pointer-events-none', 'invisible', '-translate-y-2', 'opacity-0');
+        wwdSubnav.classList.remove('pointer-events-auto', 'visible', 'translate-y-0', 'opacity-100');
+        wwdChevron.classList.remove('rotate-180');
+      }
+    });
+  }
+
+  if (btn && drawer && iconOpen && iconClose) {
+    const toggle = (forceClose = false) => {
+      const isOpen = forceClose ? true : btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      btn.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
+      drawer.classList.toggle('hidden', isOpen);
+      iconOpen.classList.toggle('hidden', !isOpen);
+      iconClose.classList.toggle('hidden', isOpen);
+    };
+
+    btn.addEventListener('click', () => toggle());
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') toggle(true);
+    });
+  }
+</script>

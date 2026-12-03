@@ -1,0 +1,74 @@
+---
+import { clientLogos } from '../data/clients';
+import ParticleHeadline from './ParticleHeadline.astro';
+
+interface Props {
+  showStatement?: boolean;
+  eyebrow?: string;
+}
+
+const { showStatement = false, eyebrow } = Astro.props;
+---
+
+<section class="border-y border-border bg-surface py-12 lg:py-16 overflow-hidden">
+  {eyebrow && (
+    <div class="container-shell mb-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-subtle text-center">
+        {eyebrow}
+      </p>
+    </div>
+  )}
+
+  <div class="marquee-wrapper relative" role="region" aria-label="Client logos">
+    <!-- Edge fades -->
+    <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-surface to-transparent sm:w-28"></div>
+    <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-surface to-transparent sm:w-28"></div>
+
+    <ul class="animate-marquee items-center gap-12 px-6 sm:gap-16">
+      {clientLogos.map((logo) => (
+        <li class="flex h-14 shrink-0 items-center justify-center px-2">
+          <img
+            src={logo.src}
+            alt={logo.name}
+            width={logo.width}
+            height={logo.height}
+            loading="eager"
+            decoding="async"
+            style={logo.scale ? `transform: scale(${logo.scale});` : undefined}
+            class="max-h-10 w-auto max-w-[140px] object-contain transition-transform duration-300 hover:scale-105"
+          />
+        </li>
+      ))}
+      {clientLogos.map((logo) => (
+        <li class="flex h-14 shrink-0 items-center justify-center px-2" aria-hidden="true">
+          <img
+            src={logo.src}
+            alt=""
+            width={logo.width}
+            height={logo.height}
+            loading="lazy"
+            decoding="async"
+            style={logo.scale ? `transform: scale(${logo.scale});` : undefined}
+            class="max-h-10 w-auto max-w-[140px] object-contain transition-transform duration-300 hover:scale-105"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  {showStatement && (
+    <div class="mx-auto mt-10 w-full max-w-[1380px] px-5 sm:px-8 lg:mt-14">
+      <div class="mx-auto mb-12 h-px w-full bg-border lg:mb-16"></div>
+      <ParticleHeadline
+        as="h2"
+        align="center"
+        text={"We’re IBEC and we’re maniacal\nabout helping deliver\noutcome-driven value."}
+        highlight="maniacal"
+        highlightColor="#ff0a0a"
+        textClassName="text-[clamp(2.25rem,5.4vw,5.75rem)] leading-[1.03]"
+        className="mx-auto w-full"
+      />
+    </div>
+  )}
+</section>
+

@@ -1,0 +1,400 @@
+---
+interface Props {
+  text: string;
+  as?: 'h1' | 'h2';
+  align?: 'left' | 'center';
+  highlight?: string;
+  highlightColor?: string;
+  textClassName?: string;
+  className?: string;
+}
+
+const {
+  text,
+  as = 'h1',
+  align = 'left',
+  highlight = '',
+  highlightColor = '#E11D1D',
+  textClassName = 'text-[2.25rem] leading-[1.15] sm:text-[3.1rem] lg:text-[4.15rem] lg:leading-[1.12]',
+  className = '',
+} = Astro.props;
+
+const HeadingTag = as;
+const sizerLines = text.split('\n');
+const highlightPattern = highlight
+  ? new RegExp(`(${highlight.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'g')
+  : null;
+---
+
+<div
+  class={`relative w-full select-none ${className}`.trim()}
+  data-particle-headline
+  data-text={text}
+  data-align={align}
+  data-highlight={highlight}
+  data-highlight-color={highlightColor}
+>
+  <HeadingTag class="sr-only">{text.replace(/\n/g, ' ')}</HeadingTag>
+  <!-- Hidden sizer mirrors the exact responsive typography & wrapping for the canvas -->
+  <div
+    aria-hidden="true"
+    data-particle-sizer
+    class={`font-hero-serif pointer-events-none invisible font-bold tracking-[-0.01em] text-ink ${align === 'center' ? 'text-center' : 'text-left'} ${textClassName}`.trim()}
+  >
+    {sizerLines.map((line, lineIdx) => {
+      const parts = highlightPattern ? line.split(highlightPattern) : [line];
+      return (
+        <>
+          {lineIdx > 0 && (
+            <>
+              <span class="sm:hidden"> </span>
+              <br class="hidden sm:inline" />
+            </>
+          )}
+          {parts.map((part) =>
+            highlight && part === highlight ? <em class="italic">{part}</em> : part
+          )}
+        </>
+      );
+    })}
+  </div>
+  <canvas
+    aria-hidden="true"
+    data-particle-canvas
+    class="pointer-events-auto absolute -inset-6 h-[calc(100%+3rem)] w-[calc(100%+3rem)] cursor-default"
+  ></canvas>
+</div>
+
+<script>
+  interface Particle {
+    homeX: number;
+    homeY: number;
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    size: number;
+    alpha: number;
+    accent: boolean;
+    heat: number;
+  }
+
+  interface WordRun {
+    text: string;
+    isHighlight: boolean;
+    width: number;
+  }
+
+  interface WrappedLine {
+    runs: WordRun[];
+    width: number;
+  }
+
+  function wrapStyledLines(
+    ctx: CanvasRenderingContext2D,
+    text: string,
+    maxWidth: number,
+    highlight: string,
+    regularFont: string,
+    italicFont: string,
+    honorLineBreaks: boolean
+  ): WrappedLine[] {
+    const paragraphs = honorLineBreaks ? text.split('\n') : [text.replace(/\n/g, ' ')];
+    const lines: WrappedLine[] = [];
+
+    ctx.font = regularFont;
+    const spaceWidth = ctx.measureText(' ').width;
+
+    for (const para of paragraphs) {
+      const words = para.trim().split(/\s+/).filter(Boolean);
+      let currentRuns: WordRun[] = [];
+      let currentWidth = 0;
+
+      for (const word of words) {
+        const isHighlight = Boolean(highlight) && word === highlight;
+        ctx.font = isHighlight ? italicFont : regularFont;
+        const wordWidth = ctx.measureText(word).width;
+        const addedWidth = currentRuns.length > 0 ? spaceWidth + wordWidth : wordWidth;
+
+        if (currentWidth + addedWidth <= maxWidth || currentRuns.length === 0) {
+          currentRuns.push({ text: word, isHighlight, width: wordWidth });
+          currentWidth += addedWidth;
+        } else {
+          lines.push({ runs: currentRuns, width: currentWidth });
+          currentRuns = [{ text: word, isHighlight, width: wordWidth }];
+          currentWidth = wordWidth;
+        }
+      }
+      if (currentRuns.length > 0) {
+        lines.push({ runs: currentRuns, width: currentWidth });
+      }
+    }
+    return lines;
+  }
+
+  function initParticleHeadline(root: HTMLElement) {
+    if (root.dataset.phInitialized === 'true') return;
+    root.dataset.phInitialized = 'true';
+
+    const text = root.dataset.text || '';
+    const align = root.dataset.align === 'center' ? 'center' : 'left';
+    const highlight = root.dataset.highlight || '';
+    const highlightColor = root.dataset.highlightColor || '#E11D1D';
+    const sizer = root.querySelector<HTMLElement>('[data-particle-sizer]');
+    const canvas = root.querySelector<HTMLCanvasElement>('[data-particle-canvas]');
+    if (!sizer || !canvas || !text) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
+    let particles: Particle[] = [];
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let rafId: number | null = null;
+
+    const pointer = {
+      x: -9999,
+      y: -9999,
+      active: false,
+      radius: 95,
+    };
+
+    const PAD = 24;
+
+    function buildParticles(animateIntro = false) {
+      const rect = sizer!.getBoundingClientRect();
+      const boxW = Math.max(1, Math.round(rect.width));
+      const boxH = Math.max(1, Math.round(rect.height));
+      if (boxW < 10 || boxH < 10) return;
+
+      width = boxW + PAD * 2;
+      height = boxH + PAD * 2;
+
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas!.width = Math.round(width * dpr);
+      canvas!.height = Math.round(height * dpr);
+
+      const computed = window.getComputedStyle(sizer!);
+      const fontSize = parseFloat(computed.fontSize) || 64;
+      const lineHeight = parseFloat(computed.lineHeight) || fontSize * 1.12;
+      const fontFamily = computed.fontFamily || '"Baskervville", Georgia, serif';
+      const fontWeight = computed.fontWeight || '700';
+
+      const regularFont = `${fontWeight} ${fontSize}px ${fontFamily}`;
+      const italicFont = `italic ${fontWeight} ${fontSize}px ${fontFamily}`;
+
+      const offscreen = document.createElement('canvas');
+      offscreen.width = width;
+      offscreen.height = height;
+      const octx = offscreen.getContext('2d', { willReadFrequently: true });
+      if (!octx) return;
+
+      octx.clearRect(0, 0, width, height);
+      octx.textBaseline = 'top';
+      if ('letterSpacing' in octx) {
+        (octx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = '-0.01em';
+      }
+      octx.font = regularFont;
+      const spaceWidth = octx.measureText(' ').width;
+
+      const honorBreaks = window.innerWidth >= 640;
+      const lines = wrapStyledLines(octx, text, boxW, highlight, regularFont, italicFont, honorBreaks);
+      const totalHeight = lines.length * lineHeight;
+      const startY = PAD + Math.max(0, (boxH - totalHeight) / 2);
+
+      lines.forEach((line, index) => {
+        const y = startY + index * lineHeight;
+        let x = align === 'center' ? PAD + Math.max(0, (boxW - line.width) / 2) : PAD;
+        line.runs.forEach((run, runIndex) => {
+          if (runIndex > 0) x += spaceWidth;
+          octx.font = run.isHighlight ? italicFont : regularFont;
+          octx.fillStyle = run.isHighlight ? highlightColor : '#000000';
+          octx.fillText(run.text, x, y);
+          x += run.width;
+        });
+      });
+
+      const img = octx.getImageData(0, 0, width, height).data;
+      const step = width > 900 ? 1.85 : width < 520 ? 1.45 : 1.65;
+      const dotSize = step * 0.78;
+      const nextParticles: Particle[] = [];
+
+      for (let y = 0; y < height; y += step) {
+        const py = Math.round(y);
+        for (let x = 0; x < width; x += step) {
+          const px = Math.round(x);
+          const idx = (py * width + px) * 4;
+          const alpha = img[idx + 3];
+          if (alpha > 65) {
+            const r = img[idx];
+            nextParticles.push({
+              homeX: x,
+              homeY: y,
+              x,
+              y,
+              vx: 0,
+              vy: 0,
+              size: dotSize,
+              alpha: 1,
+              accent: r > 120,
+              heat: 0,
+            });
+          }
+        }
+      }
+
+      particles = nextParticles;
+      pointer.radius = width < 520 ? 52 : 70;
+      drawFrame();
+    }
+
+    function drawFrame() {
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx!.clearRect(0, 0, width, height);
+
+      ctx!.fillStyle = '#000000';
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        if (p.accent) continue;
+        const half = p.size * 0.5;
+        ctx!.fillRect(p.x - half, p.y - half, p.size, p.size);
+      }
+
+      if (highlight) {
+        ctx!.fillStyle = highlightColor;
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          if (!p.accent) continue;
+          const half = p.size * 0.5;
+          ctx!.fillRect(p.x - half, p.y - half, p.size, p.size);
+        }
+      }
+    }
+
+    function tick() {
+      let moving = false;
+      const spring = 0.16;
+      const damping = 0.72;
+      const pr = pointer.radius;
+      const radiusSq = pr * pr;
+      const px = pointer.x;
+      const py = pointer.y;
+      const hasPointer = pointer.active;
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+
+        if (hasPointer) {
+          const dx = p.x - px;
+          const dy = p.y - py;
+          if (dx > -pr && dx < pr && dy > -pr && dy < pr) {
+            const distSq = dx * dx + dy * dy;
+            if (distSq < radiusSq && distSq > 0.001) {
+              const dist = Math.sqrt(distSq);
+              const force = 1 - dist / pr;
+              const push = force * force * 2.8;
+              p.vx += (dx / dist) * push;
+              p.vy += (dy / dist) * push;
+              moving = true;
+            }
+          }
+        }
+
+        const homeDx = p.homeX - p.x;
+        const homeDy = p.homeY - p.y;
+        if (homeDx === 0 && homeDy === 0 && p.vx === 0 && p.vy === 0) {
+          continue;
+        }
+
+        p.vx = (p.vx + homeDx * spring) * damping;
+        p.vy = (p.vy + homeDy * spring) * damping;
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (
+          Math.abs(p.vx) > 0.04 ||
+          Math.abs(p.vy) > 0.04 ||
+          Math.abs(homeDx) > 0.06 ||
+          Math.abs(homeDy) > 0.06
+        ) {
+          moving = true;
+        } else {
+          p.x = p.homeX;
+          p.y = p.homeY;
+          p.vx = 0;
+          p.vy = 0;
+        }
+      }
+
+      drawFrame();
+
+      if (moving || pointer.active) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function startLoop() {
+      if (reduceMotion) return;
+      if (rafId === null) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    const updatePointer = (clientX: number, clientY: number) => {
+      const rect = canvas!.getBoundingClientRect();
+      pointer.x = clientX - rect.left;
+      pointer.y = clientY - rect.top;
+      pointer.active =
+        pointer.x >= -pointer.radius &&
+        pointer.x <= width + pointer.radius &&
+        pointer.y >= -pointer.radius &&
+        pointer.y <= height + pointer.radius;
+      if (pointer.active) startLoop();
+    };
+
+    canvas.addEventListener('pointermove', (e) => {
+      pointer.x = e.offsetX;
+      pointer.y = e.offsetY;
+      pointer.active = true;
+      startLoop();
+    });
+
+    canvas.addEventListener('pointerleave', () => {
+      pointer.active = false;
+      startLoop();
+    });
+
+    canvas.addEventListener(
+      'touchmove',
+      (e) => {
+        const touch = e.touches[0];
+        if (touch) updatePointer(touch.clientX, touch.clientY);
+      },
+      { passive: true }
+    );
+
+    canvas.addEventListener('touchend', () => {
+      pointer.active = false;
+      startLoop();
+    });
+
+    let resizeTimer: number | undefined;
+    const ro = new ResizeObserver(() => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => buildParticles(false), 120);
+    });
+    ro.observe(sizer);
+
+    const ready = document.fonts ? document.fonts.ready : Promise.resolve();
+    ready.then(() => {
+      buildParticles(true);
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-particle-headline]').forEach(initParticleHeadline);
+</script>

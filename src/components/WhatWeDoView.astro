@@ -1,0 +1,388 @@
+---
+import { practices, distributionChannels } from '../data/whatWeDo';
+import { caseStudies } from '../data/clients';
+import { siteConfig } from '../data/site';
+import ClientLogoBand from './ClientLogoBand.astro';
+import ChatBanner from './ChatBanner.astro';
+import PracticeActivityVisual from './PracticeActivityVisual.astro';
+---
+
+<!-- Hero Section -->
+<section class="relative overflow-hidden border-b border-border bg-canvas pt-16 pb-14 lg:pt-24 lg:pb-20">
+  <div class="container-shell relative z-10">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end lg:gap-14">
+      <!-- Left Copy -->
+      <div class="lg:col-span-7">
+        <h1 class="font-editorial text-4xl font-semibold leading-[1.08] tracking-[-0.03em] text-ink sm:text-5xl lg:text-[4rem]">
+          We deliver transformation.
+        </h1>
+
+        <p class="mt-6 max-w-2xl text-base leading-[1.7] text-ink-muted sm:text-lg">
+          {siteConfig.heroSubtitle}
+        </p>
+      </div>
+
+      <!-- Right Editorial Motion Visual (IBEC Prism Refraction) -->
+      <div class="lg:col-span-5 flex items-center justify-center">
+        <video
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="auto"
+          width="1600"
+          height="1000"
+          aria-hidden="true"
+          class="w-full max-w-[500px] h-auto object-contain mix-blend-multiply"
+        >
+          <source src="/media/prism-refraction.mp4" type="video/mp4" />
+          <source src="/media/prism-refraction.webm" type="video/webm" />
+        </video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Five Practice Overview Cards -->
+<section class="py-16 lg:py-24 bg-surface border-b border-border">
+  <div class="container-shell">
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-deep">
+          Practice Overview
+        </p>
+        <h2 class="font-editorial mt-2 text-3xl text-ink sm:text-4xl lg:text-5xl">
+          What we do
+        </h2>
+      </div>
+      <p class="max-w-md text-sm leading-relaxed text-ink-muted">
+        Select a practice below to inspect how we execute on the ground, or open any dedicated practice brief.
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {practices.map((practice, index) => (
+        <article
+          class:list={[
+            'reveal-fade group relative flex flex-col justify-between rounded-2xl border border-border bg-canvas p-7 transition-all duration-300 hover:-translate-y-1 hover:border-border-strong hover:shadow-xl hover:shadow-obsidian/6',
+            index === 0 ? 'lg:col-span-2 bg-surface-warm/70' : '',
+          ]}
+        >
+          <div>
+            <div class="flex items-center justify-between gap-4">
+              <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                <span class="font-mono text-gold-deep">{practice.number}</span>
+                <span>{practice.eyebrow}</span>
+              </span>
+              <span class="text-xs font-medium text-ink-subtle">
+                {practice.capabilities.length} capabilities
+              </span>
+            </div>
+
+            <h3 class="font-editorial mt-6 text-2xl text-ink sm:text-3xl">
+              {practice.title}
+            </h3>
+
+            <p class="mt-3 text-base leading-relaxed text-ink-muted">
+              {practice.cardSummary}
+            </p>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border/80 pt-5">
+            <a
+              href={`/what-we-do/${practice.slug}`}
+              class="inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-gold-deep"
+            >
+              <span>Learn more</span>
+              <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+            </a>
+
+            <button
+              type="button"
+              data-select-practice={practice.slug}
+              class="rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink-muted transition-colors hover:border-obsidian hover:bg-obsidian hover:text-white cursor-pointer"
+            >
+              Inspect capabilities
+            </button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Interactive Deep-Dive: How We Do It -->
+<section id="practice-explorer" class="py-16 lg:py-24 bg-canvas scroll-mt-20">
+  <div class="container-shell">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-deep">
+          Deep-Dive Capabilities
+        </p>
+        <h2 class="font-editorial mt-2 text-3xl text-ink sm:text-4xl lg:text-5xl">
+          How We Do It
+        </h2>
+      </div>
+
+      <!-- Practice Filter Tabs -->
+      <div
+        class="flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-surface p-1.5 shadow-2xs"
+        role="tablist"
+        aria-label="Practice capability tabs"
+      >
+        {practices.map((practice, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${practice.slug}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            aria-controls={`panel-${practice.slug}`}
+            data-tab-target={practice.slug}
+            class:list={[
+              'practice-tab rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer sm:text-sm',
+              idx === 0
+                ? 'bg-obsidian text-white shadow-xs'
+                : 'text-ink-muted hover:bg-surface-warm hover:text-ink',
+            ]}
+          >
+            <span class="mr-1.5 font-mono text-[11px] opacity-70">{practice.number}</span>
+            {practice.title}
+          </button>
+        ))}
+        <button
+          type="button"
+          id="tab-all"
+          aria-selected="false"
+          data-tab-target="all"
+          class="practice-tab rounded-xl px-3.5 py-2 text-xs font-semibold text-ink-muted transition-all hover:bg-surface-warm hover:text-ink cursor-pointer sm:text-sm"
+        >
+          View All
+        </button>
+      </div>
+    </div>
+
+    <!-- Practice Panels -->
+    <div class="mt-10 space-y-16">
+      {practices.map((practice, idx) => {
+        const related = practice.relatedCaseStudies
+          .map((slug) => caseStudies[slug])
+          .filter(Boolean);
+
+        return (
+          <div
+            id={`panel-${practice.slug}`}
+            data-practice-panel={practice.slug}
+            role="tabpanel"
+            aria-labelledby={`tab-${practice.slug}`}
+            class:list={[idx === 0 ? 'block' : 'hidden']}
+          >
+            <div id={`practice-${practice.slug}`} class="scroll-mt-24 rounded-3xl border border-border bg-surface p-6 sm:p-10 lg:p-12 shadow-xs">
+              <!-- Practice Banner + Live Activity Visual -->
+              <div class="grid grid-cols-1 gap-8 border-b border-border pb-10 lg:grid-cols-12 lg:items-center">
+                <div class="lg:col-span-6">
+                  <div class="flex items-center gap-3">
+                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-obsidian font-mono text-xs font-semibold text-gold-bright">
+                      {practice.number}
+                    </span>
+                    <span class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-deep">
+                      {practice.eyebrow}
+                    </span>
+                  </div>
+                  <h3 class="font-editorial mt-4 text-3xl text-ink sm:text-4xl">
+                    {practice.title}
+                  </h3>
+                  <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
+                    {practice.intro}
+                  </p>
+
+                  <div class="mt-7 flex flex-wrap items-center gap-3">
+                    <a
+                      href={`/what-we-do/${practice.slug}`}
+                      class="inline-flex items-center gap-2 rounded-full border border-border-strong bg-canvas px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:border-obsidian hover:bg-surface-warm"
+                    >
+                      <span>Dedicated brief</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                    <a
+                      href={`/contact?practice=${encodeURIComponent(practice.title)}`}
+                      class="inline-flex items-center gap-2 rounded-full bg-gold-bright px-5 py-2.5 text-xs font-semibold text-obsidian transition-colors hover:bg-gold"
+                    >
+                      <span>Talk To Us</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-6">
+                  <PracticeActivityVisual slug={practice.slug} uid={`panel-${practice.slug}`} />
+                </div>
+              </div>
+
+              <!-- Capabilities Grid -->
+              <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {practice.capabilities.map((cap, capIdx) => (
+                  <article class="group flex flex-col overflow-hidden rounded-2xl border border-border bg-canvas transition-all duration-300 hover:-translate-y-1 hover:border-border-strong hover:shadow-lg hover:shadow-obsidian/5">
+                    <div class="relative aspect-[16/10] overflow-hidden bg-surface-warm">
+                      <img
+                        src={cap.image}
+                        alt={cap.title}
+                        loading="lazy"
+                        decoding="async"
+                        class="h-full w-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
+                      />
+                      <div class="absolute top-3 left-3 rounded-full bg-obsidian/80 px-2.5 py-1 font-mono text-[10px] font-semibold text-white backdrop-blur-xs">
+                        {practice.number}.{capIdx + 1}
+                      </div>
+                    </div>
+
+                    <div class="flex flex-1 flex-col p-6">
+                      <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-deep">
+                        {cap.eyebrow}
+                      </p>
+                      <h4 class="font-editorial mt-2 text-2xl text-ink">
+                        {cap.title}
+                      </h4>
+                      <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+                        {cap.description}
+                      </p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              <!-- Go-to-Market Channel Network Grid -->
+              {practice.hasChannelGrid && (
+                <div class="mt-14 border-t border-border pt-10">
+                  <div class="max-w-2xl">
+                    <p class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-deep">
+                      Channel Ecosystem
+                    </p>
+                    <h4 class="font-editorial mt-2 text-2xl text-ink sm:text-3xl">
+                      We have the relationships, the network, and the know-how to get you in
+                    </h4>
+                  </div>
+
+                  <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
+                    {distributionChannels.map((ch) => (
+                      <div class="flex h-20 items-center justify-center rounded-xl border border-border bg-white p-4 transition-all hover:border-border-strong hover:shadow-sm">
+                        <img
+                          src={ch.src}
+                          alt={ch.name}
+                          width={ch.width}
+                          height={ch.height}
+                          loading="lazy"
+                          decoding="async"
+                          class="max-h-10 w-auto max-w-full object-contain"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <!-- Related Case Studies -->
+              {related.length > 0 && (
+                <div class="mt-14 border-t border-border pt-10">
+                  <div class="flex items-center justify-between gap-4">
+                    <h4 class="font-editorial text-2xl text-ink">
+                      Related case studies
+                    </h4>
+                  </div>
+
+                  <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                    {related.map((cs) => (
+                      <div class="flex flex-col justify-between rounded-2xl border border-border bg-surface-warm/50 p-6">
+                        <div>
+                          <div class="flex items-center justify-between gap-4">
+                            <img
+                              src={cs.logo}
+                              alt={cs.brand}
+                              loading="lazy"
+                              decoding="async"
+                              class="h-8 w-auto max-w-[120px] object-contain"
+                            />
+                            <div class="flex flex-wrap justify-end gap-1.5">
+                              {cs.tags.map((tag) => (
+                                <span class="rounded-full border border-border bg-surface px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                          <p class="mt-5 text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+                            {cs.brand}
+                          </p>
+                          <h5 class="font-editorial mt-1 text-xl text-ink">
+                            {cs.headline}
+                          </h5>
+                          <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">
+                            {cs.summary}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<!-- Client Logos & Statement -->
+<ClientLogoBand showStatement={true} eyebrow="Trusted by operators & consumer brands" />
+
+<!-- Let's Chat CTA -->
+<ChatBanner />
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tab-target]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-practice-panel]');
+  const jumpButtons = document.querySelectorAll<HTMLElement>('[data-select-practice], [data-jump-practice]');
+  const explorer = document.getElementById('practice-explorer');
+
+  function activatePractice(targetSlug: string, shouldScroll = false) {
+    tabs.forEach((tab) => {
+      const active = tab.dataset.tabTarget === targetSlug;
+      tab.setAttribute('aria-selected', String(active));
+      if (active) {
+        tab.classList.add('bg-obsidian', 'text-white', 'shadow-xs');
+        tab.classList.remove('text-ink-muted', 'hover:bg-surface-warm', 'hover:text-ink');
+      } else {
+        tab.classList.remove('bg-obsidian', 'text-white', 'shadow-xs');
+        tab.classList.add('text-ink-muted', 'hover:bg-surface-warm', 'hover:text-ink');
+      }
+    });
+
+    panels.forEach((panel) => {
+      const show = targetSlug === 'all' || panel.dataset.practicePanel === targetSlug;
+      panel.classList.toggle('hidden', !show);
+      panel.classList.toggle('block', show);
+    });
+
+    if (shouldScroll && explorer) {
+      explorer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tabTarget;
+      if (target) activatePractice(target, false);
+    });
+  });
+
+  jumpButtons.forEach((el) => {
+    el.addEventListener('click', (e) => {
+      const slug = el.dataset.selectPractice || el.dataset.jumpPractice;
+      if (slug) {
+        e.preventDefault();
+        activatePractice(slug, true);
+      }
+    });
+  });
+</script>
+

@@ -1,0 +1,326 @@
+---
+interface Props {
+  variant?: 'card' | 'background';
+}
+
+const { variant: _variant = 'background' } = Astro.props;
+---
+
+<div
+  class="pointer-events-none select-none relative mt-8 h-[270px] w-full sm:h-[340px] lg:mt-0 lg:h-auto lg:absolute lg:inset-y-3 lg:right-0 lg:w-[59%] xl:w-[57%]"
+  aria-hidden="true"
+>
+  <svg
+    viewBox="20 20 740 460"
+    preserveAspectRatio="xMidYMid meet"
+    class="h-full w-full lg:px-2"
+  >
+    <defs>
+      <radialGradient id="ibec-stage-wash" cx="56%" cy="48%" r="52%">
+        <stop offset="0%" stop-color="#EFECE4" stop-opacity="0.85" />
+        <stop offset="65%" stop-color="#F8F7F3" stop-opacity="0.35" />
+        <stop offset="100%" stop-color="#F8F7F3" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="ibec-arrow-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#B02418" />
+        <stop offset="55%" stop-color="#C22B1E" />
+        <stop offset="100%" stop-color="#D43527" />
+      </linearGradient>
+    </defs>
+
+    <!-- Soft Editorial Warm Paper Halo -->
+    <ellipse cx="420" cy="240" rx="340" ry="200" fill="url(#ibec-stage-wash)" />
+
+    <!-- Fine Architectural Graph Grid -->
+    <g stroke="#E4E0D8" stroke-width="0.8">
+      <!-- Verticals -->
+      <line x1="60" y1="45" x2="60" y2="440" />
+      <line x1="120" y1="45" x2="120" y2="440" />
+      <line x1="180" y1="45" x2="180" y2="440" />
+      <line x1="240" y1="45" x2="240" y2="440" />
+      <line x1="300" y1="45" x2="300" y2="440" />
+      <line x1="360" y1="45" x2="360" y2="440" />
+      <line x1="420" y1="45" x2="420" y2="440" />
+      <line x1="480" y1="45" x2="480" y2="440" />
+      <line x1="540" y1="45" x2="540" y2="440" />
+      <line x1="600" y1="45" x2="600" y2="440" />
+      <line x1="660" y1="45" x2="660" y2="440" />
+      <line x1="720" y1="45" x2="720" y2="440" />
+
+      <!-- Horizontals -->
+      <line x1="45" y1="65" x2="725" y2="65" />
+      <line x1="45" y1="125" x2="725" y2="125" />
+      <line x1="45" y1="185" x2="725" y2="185" />
+      <line x1="45" y1="245" x2="725" y2="245" />
+      <line x1="45" y1="305" x2="725" y2="305" />
+      <line x1="45" y1="365" x2="725" y2="365" />
+      <line x1="45" y1="440" x2="725" y2="440" stroke="#CEC8BC" stroke-width="1.2" />
+    </g>
+
+    <!-- Subtle Vertical Drop-Lines Connecting Climbers to Baseline -->
+    <g stroke="#D5CFC3" stroke-width="0.9" stroke-dasharray="3 4">
+      <line x1="242" y1="286" x2="242" y2="440" />
+      <line x1="408" y1="226" x2="408" y2="440" />
+      <line x1="545" y1="186" x2="545" y2="440" />
+    </g>
+
+    <!-- Dimensional Underside Shadow Bevel of the Crimson Growth Arrow -->
+    <polygon
+      points="42,430 245,264 291,300 411,204 455,237 611,113 597,94 665,74 640,144 626,130 456,266 412,233 292,329 246,293 62,440"
+      fill="#8D1C13"
+      opacity="0.35"
+    />
+
+    <!-- Crisp Stepped Growth Arrow -->
+    <polygon
+      points="38,424 242,258 288,294 408,198 452,231 608,107 594,88 662,68 637,138 623,124 453,260 409,227 289,323 243,287 58,440"
+      fill="url(#ibec-arrow-grad)"
+    />
+
+    <!-- Crisp Highlight Edge along Upper Arrow Ridge -->
+    <polyline
+      points="38,424 242,258 288,294 408,198 452,231 608,107"
+      fill="none"
+      stroke="#F3A69E"
+      stroke-opacity="0.55"
+      stroke-width="1.3"
+      stroke-linejoin="round"
+    />
+
+    <!-- SUPPORTING COMPANY HAND 1 (Bottom): Cradling & lifting the second inflection dip -->
+    <g>
+      <!-- Wrist & Hand cradling beneath (453, 260) -->
+      <path
+        d="M 432 378
+           L 435 322
+           C 435 304, 434 286, 430 272
+           C 428 264, 437 259, 442 267
+           L 449 282
+           C 453 268, 463 255, 474 244
+           C 479 239, 487 244, 484 252
+           C 479 267, 475 289, 474 316
+           L 471 382 Z"
+        fill="#F5F0E6"
+        stroke="#141619"
+        stroke-width="1.65"
+        stroke-linejoin="round"
+      />
+      <!-- Anatomical Palm Contour -->
+      <path
+        d="M 449 282 C 452 292, 456 298, 462 301"
+        fill="none"
+        stroke="#141619"
+        stroke-width="1.25"
+        stroke-linecap="round"
+      />
+      <!-- Crisp White French Cuff -->
+      <path
+        d="M 424 373 L 478 380 L 475 393 L 421 386 Z"
+        fill="#FFFFFF"
+        stroke="#141619"
+        stroke-width="1.5"
+        stroke-linejoin="round"
+      />
+      <!-- Tailored Obsidian Sleeve -->
+      <path d="M 411 440 L 421 386 L 475 393 L 467 440 Z" fill="#141619" />
+      <circle cx="462" cy="406" r="2.1" fill="#F8F7F3" opacity="0.6" />
+      <circle cx="460" cy="416" r="2.1" fill="#F8F7F3" opacity="0.6" />
+    </g>
+
+    <!-- SUPPORTING COMPANY HAND 2 (Right): Big steady hand supporting the leading surge -->
+    <g>
+      <!-- Thumb & Palm cradling beneath the arrowhead wing (637, 138) & shaft -->
+      <path
+        d="M 692 128
+           L 648 122
+           C 634 120, 628 128, 637 134
+           L 652 140
+           L 605 144
+           C 594 145, 593 156, 604 160
+           L 625 166
+           C 640 174, 658 176, 692 174 Z"
+        fill="#F5F0E6"
+        stroke="#141619"
+        stroke-width="1.65"
+        stroke-linejoin="round"
+      />
+      <!-- Palm & Thumb crease lines -->
+      <path
+        d="M 652 140 C 643 144, 636 149, 631 155"
+        fill="none"
+        stroke="#141619"
+        stroke-width="1.25"
+        stroke-linecap="round"
+      />
+      <!-- Crisp White Cuff -->
+      <rect
+        x="688"
+        y="122"
+        width="13"
+        height="58"
+        rx="1.5"
+        fill="#FFFFFF"
+        stroke="#141619"
+        stroke-width="1.5"
+      />
+      <!-- Tailored Obsidian Sleeve extending to right edge -->
+      <rect x="701" y="120" width="59" height="62" rx="2" fill="#141619" />
+      <circle cx="715" cy="133" r="2.3" fill="#F8F7F3" opacity="0.6" />
+      <circle cx="726" cy="133" r="2.3" fill="#F8F7F3" opacity="0.6" />
+      <circle cx="737" cy="133" r="2.3" fill="#F8F7F3" opacity="0.6" />
+    </g>
+
+    <!-- EXECUTIVE 1 (Lower Slope: back foot (124, 354), front foot (162, 323)) -->
+    <g>
+      <!-- Striding Suit Trousers & Dress Shoes -->
+      <path d="M 142 311 L 122 354 L 130 354 L 132 349 L 148 314 Z" fill="#141619" />
+      <path d="M 121 352 L 131 352 L 132 355 L 120 355 Z" fill="#141619" />
+      <path d="M 146 310 L 160 301 L 164 323 L 157 324 L 154 309 L 146 317 Z" fill="#141619" />
+      <path d="M 157 322 L 167 321 L 168 324 L 157 325 Z" fill="#141619" />
+
+      <!-- Back Arm holding Executive Briefcase -->
+      <path d="M 140 280 L 128 302" stroke="#1D2024" stroke-width="4.2" stroke-linecap="round" />
+      <circle cx="127.5" cy="303" r="2.2" fill="#F5F0E6" stroke="#141619" stroke-width="1" />
+      <g transform="rotate(-14 125 314)">
+        <path d="M 120 306 L 120 303 Q 125 301 130 303 L 130 306" fill="none" stroke="#141619" stroke-width="1.3" />
+        <rect x="114" y="306" width="22" height="15" rx="2" fill="#141619" stroke="#141619" stroke-width="1.2" />
+        <line x1="114" y1="311" x2="136" y2="311" stroke="#F8F7F3" stroke-opacity="0.4" stroke-width="0.9" />
+        <rect x="123.5" y="310" width="3" height="2.4" rx="0.5" fill="#FFF201" />
+      </g>
+
+      <!-- Tailored Suit Jacket -->
+      <path
+        d="M 138 278 C 143 275, 152 276, 155 280 L 152 314 L 139 313 Z"
+        fill="#1D2024"
+        stroke="#141619"
+        stroke-width="1.3"
+        stroke-linejoin="round"
+      />
+      <!-- Crisp White V-Shirt Collar & Crimson Tie -->
+      <polygon points="144,277 151,277 148,292" fill="#FFFFFF" />
+      <line x1="148" y1="278" x2="148" y2="291" stroke="#C22B1E" stroke-width="1.8" stroke-linecap="round" />
+
+      <!-- Forward Striding Arm -->
+      <path d="M 153 282 L 169 272" stroke="#1D2024" stroke-width="4.1" stroke-linecap="round" />
+      <circle cx="170.5" cy="271" r="2.2" fill="#F5F0E6" stroke="#141619" stroke-width="1" />
+
+      <!-- Mature Sculpted Profile Head, Neck & Tailored Hair -->
+      <path d="M 146 271 L 150.2 271 L 150.2 277 L 145.6 277 Z" fill="#F5F0E6" stroke="#141619" stroke-width="0.85" />
+      <path
+        d="M 144.8 265.8 C 144.8 262.3, 147.6 260.8, 150.5 261.8 C 152.1 262.4, 152.8 263.8, 152.9 265.4 L 153.7 266.8 L 152.7 267.4 C 152.4 269.9, 150.8 271.8, 148.2 271.8 C 145.9 271.8, 144.8 269.2, 144.8 265.8 Z"
+        fill="#F5F0E6"
+        stroke="#141619"
+        stroke-width="0.9"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M 144.3 267.6 C 143.9 263, 146.6 260.2, 150.5 260.6 C 152.5 260.9, 153.3 262.2, 152.9 263.5 C 151.1 262.6, 148.3 262.8, 146.9 264.9 C 146.2 266, 145.9 267.6, 145.6 268.8 Z"
+        fill="#141619"
+      />
+    </g>
+
+    <!-- EXECUTIVE 2 (Middle Slope - Woman Leader: back foot (326, 263), front foot (364, 233)) -->
+    <g>
+      <!-- Articulated Legs & Heels -->
+      <path d="M 343 229 L 325 263 L 331 263 L 347 231 Z" fill="#141619" />
+      <path d="M 347 227 L 360 218 L 364 233 L 359 233 L 356 224 L 347 234 Z" fill="#141619" />
+
+      <!-- Back Arm carrying Executive Tote / Portfolio Bag -->
+      <path d="M 341 195 L 330 214" stroke="#1D2024" stroke-width="3.6" stroke-linecap="round" />
+      <circle cx="329.5" cy="215.5" r="2" fill="#F5F0E6" stroke="#141619" stroke-width="1" />
+      <g transform="rotate(-10 326 226)">
+        <path d="M 322 218 Q 326 213 330 218" fill="none" stroke="#141619" stroke-width="1.2" />
+        <rect x="317" y="218" width="18" height="14" rx="2" fill="#2A2F36" stroke="#141619" stroke-width="1.2" />
+        <rect x="324.8" y="222" width="2.6" height="2" rx="0.5" fill="#FFF201" />
+      </g>
+
+      <!-- Tailored Pencil Skirt -->
+      <path d="M 340 214 L 352 214 L 355 231 L 338 231 Z" fill="#141619" />
+
+      <!-- Tailored Woman's Executive Blazer & White Collar -->
+      <path
+        d="M 340 192 C 344 190, 352 191, 354 195 L 352 216 L 340 216 Z"
+        fill="#1D2024"
+        stroke="#141619"
+        stroke-width="1.3"
+        stroke-linejoin="round"
+      />
+      <polygon points="344,191 351,192 348,205" fill="#FFFFFF" />
+      <line x1="348" y1="193" x2="348" y2="204" stroke="#C22B1E" stroke-width="1.7" stroke-linecap="round" />
+
+      <!-- Forward Leading Arm -->
+      <path d="M 353 196 L 369 187" stroke="#1D2024" stroke-width="3.6" stroke-linecap="round" />
+      <circle cx="370.5" cy="186" r="2" fill="#F5F0E6" stroke="#141619" stroke-width="1" />
+
+      <!-- Mature Sculpted Profile Head, Neck & Flowing Executive Hair -->
+      <path d="M 346.2 185.5 L 350.2 185.5 L 350.2 191.5 L 345.8 191.5 Z" fill="#F5F0E6" stroke="#141619" stroke-width="0.85" />
+      <path
+        d="M 345.6 177.2 C 343.6 180.4, 340.6 185.8, 336.4 191.2 C 339.4 191.6, 342.8 189.2, 345.2 185.2 Z"
+        fill="#141619"
+      />
+      <path
+        d="M 345 180.2 C 345 176.9, 347.7 175.4, 350.4 176.4 C 351.9 177, 352.6 178.3, 352.7 179.9 L 353.4 181.2 L 352.4 181.8 C 352 184.2, 350.5 186, 348.1 186 C 345.9 186, 345 183.5, 345 180.2 Z"
+        fill="#F5F0E6"
+        stroke="#141619"
+        stroke-width="0.9"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M 344.3 181.8 C 344 177.1, 346.9 174.6, 350.6 175.2 C 352.3 175.6, 353.1 176.8, 352.6 178.2 C 350.8 176.9, 348.2 177.3, 346.8 179.6 C 346 181, 345.7 182.8, 345.1 183.8 Z"
+        fill="#141619"
+      />
+    </g>
+
+    <!-- EXECUTIVE 3 (Summit Slope: back foot (506, 188), front foot (544, 158)) -->
+    <g>
+      <!-- Striding Suit Trousers & Dress Shoes -->
+      <path d="M 523 141 L 505 188 L 513 188 L 515 182 L 530 144 Z" fill="#141619" />
+      <path d="M 504 186 L 515 186 L 516 189 L 503 189 Z" fill="#141619" />
+      <path d="M 528 140 L 543 130 L 547 157 L 540 158 L 537 139 L 528 148 Z" fill="#141619" />
+      <path d="M 540 156 L 550 155 L 551 158 L 540 159 Z" fill="#141619" />
+
+      <!-- Back Arm carrying Hard-Shell Executive Briefcase -->
+      <path d="M 521 112 L 509 135" stroke="#1D2024" stroke-width="4.3" stroke-linecap="round" />
+      <circle cx="508.5" cy="136.5" r="2.3" fill="#F5F0E6" stroke="#141619" stroke-width="1" />
+      <g transform="rotate(-14 506 147)">
+        <path d="M 501 139 L 501 136 Q 506 134 511 136 L 511 139" fill="none" stroke="#141619" stroke-width="1.3" />
+        <rect x="495" y="139" width="23" height="16" rx="2" fill="#141619" stroke="#141619" stroke-width="1.2" />
+        <line x1="495" y1="144" x2="518" y2="144" stroke="#F8F7F3" stroke-opacity="0.4" stroke-width="0.9" />
+        <rect x="505" y="143" width="3" height="2.4" rx="0.5" fill="#FFF201" />
+      </g>
+
+      <!-- Tailored Suit Jacket -->
+      <path
+        d="M 520 109 C 525 106, 535 107, 538 111 L 534 144 L 521 143 Z"
+        fill="#1D2024"
+        stroke="#141619"
+        stroke-width="1.35"
+        stroke-linejoin="round"
+      />
+      <!-- Crisp White Shirt V-Collar & Crimson Tie -->
+      <polygon points="526,108 534,108 530,124" fill="#FFFFFF" />
+      <line x1="530" y1="109" x2="530" y2="123" stroke="#C22B1E" stroke-width="1.9" stroke-linecap="round" />
+
+      <!-- Forward Determined Arm Pointing Up Slope -->
+      <path d="M 536 113 L 555 98" stroke="#1D2024" stroke-width="4.2" stroke-linecap="round" />
+      <circle cx="556.5" cy="97" r="2.3" fill="#F5F0E6" stroke="#141619" stroke-width="1" />
+
+      <!-- Mature Sculpted Profile Head, Neck & Tailored Hair -->
+      <path d="M 527.4 102.2 L 531.8 102.2 L 531.8 108.5 L 526.9 108.5 Z" fill="#F5F0E6" stroke="#141619" stroke-width="0.85" />
+      <path
+        d="M 526.4 96.8 C 526.4 93.1, 529.3 91.5, 532.3 92.6 C 534 93.2, 534.7 94.7, 534.8 96.4 L 535.6 97.9 L 534.5 98.5 C 534.1 101.2, 532.4 103.2, 529.7 103.2 C 527.4 103.2, 526.4 100.4, 526.4 96.8 Z"
+        fill="#F5F0E6"
+        stroke="#141619"
+        stroke-width="0.9"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M 525.9 98.6 C 525.5 93.8, 528.4 90.9, 532.4 91.3 C 534.5 91.6, 535.3 93, 534.8 94.4 C 533 93.4, 530 93.6, 528.6 95.8 C 527.9 97, 527.5 98.7, 527.2 99.9 Z"
+        fill="#141619"
+      />
+    </g>
+  </svg>
+
+  <!-- Subtle Left Readability Wash on desktop only -->
+  <div class="hidden lg:block absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-canvas to-transparent"></div>
+</div>

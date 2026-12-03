@@ -1,0 +1,355 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClientLogoBand from '../components/ClientLogoBand.astro';
+import ContactConnectIllustration from '../components/ContactConnectIllustration.astro';
+import { siteConfig } from '../data/site';
+
+const { contactPage } = siteConfig;
+---
+
+<BaseLayout title="Contact IBEC India for Business Management Consulting">
+  <!-- Light Editorial Split Contact Section -->
+  <section id="contact-form" class="relative overflow-hidden border-b border-border bg-canvas py-12 lg:py-20">
+    <div class="pointer-events-none absolute inset-0 bg-arch-grid-light opacity-60" aria-hidden="true"></div>
+
+    <div class="container-shell relative z-10">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0">
+        <!-- Left Editorial Context Column (echoing IBEC's "Let's connect" heritage) -->
+        <div
+          data-contact-left
+          class="flex flex-col justify-between lg:col-span-5 lg:border-r lg:border-border-strong lg:pr-12 xl:pr-16"
+        >
+          <div>
+            <h1 class="font-hero-serif text-5xl font-bold leading-[1.03] tracking-[-0.025em] text-ink sm:text-6xl lg:text-[4.25rem]">
+              {contactPage.title}
+            </h1>
+
+            <p class="mt-5 max-w-md text-base leading-relaxed text-ink-muted sm:text-[17px]">
+              {contactPage.intro}
+            </p>
+
+            <!-- Static Editorial Holding-Hand Illustration -->
+            <ContactConnectIllustration />
+          </div>
+
+          <!-- Editorial Operator Mark & LinkedIn -->
+          <div class="mt-6 border-t border-border pt-6">
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <div
+                  class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border-strong bg-surface text-obsidian shadow-2xs"
+                  aria-hidden="true"
+                >
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M5.5 4.5h3.2l1.6 4-2 1.4a10.2 10.2 0 0 0 5.8 5.8l1.4-2 4 1.6v3.2A1.8 1.8 0 0 1 17.7 20C10.1 19.6 4.4 13.9 4 6.3A1.8 1.8 0 0 1 5.5 4.5Z"
+                      fill="#FFF201"
+                      fill-opacity="0.35"
+                      stroke="#141619"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M14.5 5.2a4.8 4.8 0 0 1 4.3 4.3"
+                      stroke="#C22B1E"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M14.5 8.5a2 2 0 0 1 1.5 1.5"
+                      stroke="#141619"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+                <p class="font-editorial text-sm font-semibold tracking-[-0.01em] text-ink">
+                  {siteConfig.operatorBadge}
+                </p>
+              </div>
+
+              <a
+                href={siteConfig.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+                class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-strong bg-surface text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-obsidian hover:bg-gold-bright hover:text-obsidian hover:shadow-sm"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 23" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M4.98,3.5A2.48,2.48,0,1,1,2.5,1,2.49,2.49,0,0,1,4.98,3.5ZM5,8H0V24H5Zm7.982,0H8.014V24h4.969V15.6c0-4.67,6.029-5.052,6.029,0V24H24V13.869c0-7.88-8.922-7.593-11.018-3.714V8Z"
+                    transform="translate(0 -1)"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Elevated Form Surface -->
+        <div data-contact-right class="lg:col-span-7 lg:pl-12 xl:pl-16">
+          <div class="overflow-hidden rounded-2xl border border-border-strong bg-surface p-7 shadow-sm sm:p-10">
+            <div class="border-b border-border pb-5">
+              <h2 class="font-editorial text-2xl text-ink sm:text-[1.75rem]">
+                {contactPage.form.title}
+              </h2>
+              <p class="mt-1 text-sm text-ink-muted">
+                {siteConfig.chatCta.subheading}
+              </p>
+            </div>
+
+            <!-- Native Contact Form -->
+            <form id="ibec-contact-form" class="mt-7 space-y-5" novalidate>
+
+              <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="field-name" class="font-mono block text-[11px] font-medium uppercase tracking-[0.14em] text-ink/80">
+                    {contactPage.form.fields.name.label} <span class="text-crimson">*</span>
+                  </label>
+                  <input
+                    id="field-name"
+                    name="name"
+                    type="text"
+                    required
+                    autocomplete="name"
+                    placeholder={contactPage.form.fields.name.placeholder}
+                    class="mt-2 block w-full rounded-xl border border-border-strong bg-canvas/70 px-4 py-3 text-sm text-ink placeholder:text-ink-subtle transition-all focus:border-obsidian focus:bg-white focus:ring-2 focus:ring-gold-bright/60 focus:outline-none"
+                  />
+                  <p data-error-for="name" class="mt-1.5 hidden text-xs text-crimson"></p>
+                </div>
+
+                <div>
+                  <label for="field-email" class="font-mono block text-[11px] font-medium uppercase tracking-[0.14em] text-ink/80">
+                    {contactPage.form.fields.email.label} <span class="text-crimson">*</span>
+                  </label>
+                  <input
+                    id="field-email"
+                    name="email"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    placeholder={contactPage.form.fields.email.placeholder}
+                    class="mt-2 block w-full rounded-xl border border-border-strong bg-canvas/70 px-4 py-3 text-sm text-ink placeholder:text-ink-subtle transition-all focus:border-obsidian focus:bg-white focus:ring-2 focus:ring-gold-bright/60 focus:outline-none"
+                  />
+                  <p data-error-for="email" class="mt-1.5 hidden text-xs text-crimson"></p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="field-company" class="font-mono block text-[11px] font-medium uppercase tracking-[0.14em] text-ink/80">
+                    {contactPage.form.fields.company.label} <span class="text-crimson">*</span>
+                  </label>
+                  <input
+                    id="field-company"
+                    name="company"
+                    type="text"
+                    required
+                    autocomplete="organization"
+                    placeholder={contactPage.form.fields.company.placeholder}
+                    class="mt-2 block w-full rounded-xl border border-border-strong bg-canvas/70 px-4 py-3 text-sm text-ink placeholder:text-ink-subtle transition-all focus:border-obsidian focus:bg-white focus:ring-2 focus:ring-gold-bright/60 focus:outline-none"
+                  />
+                  <p data-error-for="company" class="mt-1.5 hidden text-xs text-crimson"></p>
+                </div>
+
+                <div>
+                  <label for="field-role" class="font-mono block text-[11px] font-medium uppercase tracking-[0.14em] text-ink/80">
+                    {contactPage.form.fields.role.label} <span class="text-crimson">*</span>
+                  </label>
+                  <input
+                    id="field-role"
+                    name="role"
+                    type="text"
+                    required
+                    autocomplete="organization-title"
+                    placeholder={contactPage.form.fields.role.placeholder}
+                    class="mt-2 block w-full rounded-xl border border-border-strong bg-canvas/70 px-4 py-3 text-sm text-ink placeholder:text-ink-subtle transition-all focus:border-obsidian focus:bg-white focus:ring-2 focus:ring-gold-bright/60 focus:outline-none"
+                  />
+                  <p data-error-for="role" class="mt-1.5 hidden text-xs text-crimson"></p>
+                </div>
+              </div>
+
+              <div>
+                <label for="field-message" class="font-mono block text-[11px] font-medium uppercase tracking-[0.14em] text-ink/80">
+                  {contactPage.form.fields.message.label} <span class="text-crimson">*</span>
+                </label>
+                <textarea
+                  id="field-message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder={contactPage.form.fields.message.placeholder}
+                  class="mt-2 block w-full resize-y rounded-xl border border-border-strong bg-canvas/70 px-4 py-3 text-sm text-ink placeholder:text-ink-subtle transition-all focus:border-obsidian focus:bg-white focus:ring-2 focus:ring-gold-bright/60 focus:outline-none"
+                ></textarea>
+                <p data-error-for="message" class="mt-1.5 hidden text-xs text-crimson"></p>
+              </div>
+
+              <div class="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <button
+                  type="submit"
+                  id="contact-submit-btn"
+                  class="group inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full bg-obsidian px-8 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-gold-bright hover:text-obsidian hover:shadow-md"
+                >
+                  <span>{contactPage.form.submitLabel}</span>
+                  <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path
+                      d="M3.5 8h9m0 0L9 4.5M12.5 8 9 11.5"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+
+                <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-subtle">
+                  * Required fields
+                </p>
+              </div>
+            </form>
+
+            <!-- Success Confirmation State -->
+            <div
+              id="contact-success-panel"
+              class="mt-7 hidden rounded-2xl border border-border bg-canvas p-8 text-center sm:p-10"
+              role="status"
+              aria-live="polite"
+            >
+              <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gold-bright text-obsidian">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M5 13l4 4L19 7"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-hero-serif mt-5 text-3xl font-bold text-ink">
+                {contactPage.form.successTitle}
+              </h3>
+              <p class="mt-2 text-base text-ink-muted">
+                {contactPage.form.successBody}
+              </p>
+              <button
+                type="button"
+                id="contact-reset-btn"
+                class="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-strong bg-surface px-5 py-2.5 text-xs font-semibold text-ink transition-colors hover:border-obsidian"
+              >
+                Send another message
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client Logo Band -->
+  <ClientLogoBand eyebrow="Trusted across India’s consumption economy" />
+
+  <script>
+    import { gsap } from 'gsap';
+
+    const form = document.getElementById('ibec-contact-form') as HTMLFormElement | null;
+    const successPanel = document.getElementById('contact-success-panel');
+    const resetBtn = document.getElementById('contact-reset-btn');
+    const messageInput = document.getElementById('field-message') as HTMLTextAreaElement | null;
+
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from('[data-contact-left]', {
+        y: 20,
+        opacity: 0,
+        duration: 0.45,
+        ease: 'power4.out',
+        clearProps: 'transform,opacity',
+      });
+      gsap.from('[data-contact-right]', {
+        y: 24,
+        opacity: 0,
+        duration: 0.5,
+        delay: 0.08,
+        ease: 'power4.out',
+        clearProps: 'transform,opacity',
+      });
+    });
+
+    function setError(fieldName: string, msg: string) {
+      const errEl = document.querySelector(`[data-error-for="${fieldName}"]`);
+      const inputEl = form?.querySelector(`[name="${fieldName}"]`);
+      if (errEl) {
+        errEl.textContent = msg;
+        errEl.classList.toggle('hidden', !msg);
+      }
+      if (inputEl) {
+        inputEl.classList.toggle('border-crimson', Boolean(msg));
+      }
+    }
+
+    if (form && successPanel) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const name = String(data.get('name') ?? '').trim();
+        const email = String(data.get('email') ?? '').trim();
+        const company = String(data.get('company') ?? '').trim();
+        const role = String(data.get('role') ?? '').trim();
+        const message = String(data.get('message') ?? '').trim();
+
+        let valid = true;
+
+        if (!name) {
+          setError('name', 'Please enter your name.');
+          valid = false;
+        } else {
+          setError('name', '');
+        }
+
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setError('email', 'Please enter a valid email.');
+          valid = false;
+        } else {
+          setError('email', '');
+        }
+
+        if (!company) {
+          setError('company', 'Please enter your company name.');
+          valid = false;
+        } else {
+          setError('company', '');
+        }
+
+        if (!role) {
+          setError('role', 'Please enter your role.');
+          valid = false;
+        } else {
+          setError('role', '');
+        }
+
+        if (!message) {
+          setError('message', 'Please enter a message.');
+          valid = false;
+        } else {
+          setError('message', '');
+        }
+
+        if (!valid) return;
+
+        form.classList.add('hidden');
+        successPanel.classList.remove('hidden');
+      });
+
+      resetBtn?.addEventListener('click', () => {
+        form.reset();
+        ['name', 'email', 'company', 'role', 'message'].forEach((f) => setError(f, ''));
+        successPanel.classList.add('hidden');
+        form.classList.remove('hidden');
+        if (messageInput) messageInput.value = '';
+      });
+    }
+  </script>
+</BaseLayout>
